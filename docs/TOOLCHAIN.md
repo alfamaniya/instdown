@@ -27,7 +27,7 @@ Pinned stable toolchain. Versions are selected from official release information
 - The legacy `org.jetbrains.kotlin.android` plugin is intentionally not applied. Kotlin compilation is provided by AGP built-in Kotlin.
 - Do not set `android.builtInKotlin=false`; that opts out of the supported AGP 9 migration path.
 - Compose libraries are aligned through the Compose BOM. Do not assign independent versions to BOM-managed Compose artifacts.
-- `compileSdk` uses Android API 37 minor API level 1 because the selected stable Compose 1.13.1 artifacts declare that minimum. The CI workflow ensures the Android 37 SDK platform is installed.
+- `compileSdk` uses Android API 37 minor API level 1 because the selected stable Compose 1.13.1 artifacts declare that minimum. The Android Gradle plugin installs the required SDK platform automatically in CI.
 - `targetSdk` remains 36 as a deliberate runtime-behavior decision; raising targetSdk is separate.
 
 ## Dependency management
