@@ -33,6 +33,15 @@ This is a logical structure; do not create every package before it is needed.
 - Android framework APIs stay in platform-facing implementations.
 - Provider-specific parsing must not leak into UI or general download logic.
 
+## Localization and layout direction
+- Ship Persian (fa) and English (en) resources from the first UI implementation.
+- Keep all user-facing strings in Android string resources; do not hardcode visible copy in composables.
+- Use Android locale resolution with Persian and English as supported locales, and English as the fallback for unsupported device languages.
+- Persian screens must render RTL; English screens must render LTR. Prefer Android's locale/layout-direction handling rather than manually reversing individual components.
+- Keep locale-sensitive formatting (dates, numbers, and labels) separate from domain values.
+- Test both locales, including navigation, dialogs, text overflow, icons, and mixed-direction URLs.
+- Consider a user-controlled in-app language override when settings are implemented; until then, follow the system locale.
+
 ## Conceptual contracts
 - MediaProvider identifies supported URLs and resolves permitted media metadata.
 - DownloadRepository creates and observes download tasks.
