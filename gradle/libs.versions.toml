@@ -1,5 +1,5 @@
 [versions]
-agp = "9.5.0"
+agp = "9.6.0"
 kotlin = "2.5.0"
 compose-bom = "2026.12.00"
 androidx-core = "1.19.1"
@@ -18,5 +18,4 @@ androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
