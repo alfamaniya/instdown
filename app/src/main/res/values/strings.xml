@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InstDown</string>
+    <string name="home_title">InstDown</string>
+    <string name="home_message">The app foundation is ready.</string>
+    <string name="home_stage_label">Project foundation</string>
+</resources>
