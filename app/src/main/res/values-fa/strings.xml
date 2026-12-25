@@ -1,7 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">InstDown</string>
-    <string name="home_title">اینست‌دان</string>
-    <string name="home_message">زیرساخت اولیه برنامه آماده است.</string>
-    <string name="home_stage_label">مرحله پایه پروژه</string>
+    <string name="home_tagline">رسانه‌هایت، فقط با یک پیوند</string>
+    <string name="home_hero_title">رسانه‌ات فقط یک پیوند فاصله دارد</string>
+    <string name="home_hero_body">برای شروع، پیوند یک رسانهٔ عمومی را وارد کن.</string>
+    <string name="link_placeholder">پیوند رسانه را اینجا وارد کن</string>
+    <string name="action_paste">چسباندن</string>
+    <string name="action_check_link">بررسی پیوند</string>
+    <string name="home_permission_note">فقط محتوایی را ذخیره کن که مالک آن هستی یا اجازهٔ دانلودش را داری. محتوای خصوصی و محدودیت‌های دسترسی دور زده نمی‌شوند.</string>
+    <string name="home_how_title">ساده و کاربردی</string>
+    <string name="home_step_one_title">افزودن پیوند</string>
+    <string name="home_step_one_body">پیوند یک رسانهٔ عمومی و پشتیبانی‌شده را وارد کن.</string>
+    <string name="home_step_two_title">بازبینی رسانه</string>
+    <string name="home_step_two_body">پیش از ذخیره، اطلاعات رسانهٔ در دسترس را بررسی کن.</string>
+    <string name="home_step_three_title">ذخیره در دستگاه</string>
+    <string name="home_step_three_body">طراحی برنامه بر پردازش و ذخیره‌سازی روی دستگاه خودت متمرکز است.</string>
+    <string name="prototype_dialog_title">موتور دانلود در مرحلهٔ بعد اضافه می‌شود</string>
+    <string name="prototype_dialog_body">این نخستین نمونهٔ رابط کاربری است. بررسی پیوند و دانلود هنوز به موتور اصلی متصل نشده‌اند.</string>
+    <string name="action_got_it">متوجه شدم</string>
+    <string name="navigation_home">خانه</string>
+    <string name="navigation_downloads">دانلودها</string>
+    <string name="navigation_settings">تنظیمات</string>
+    <string name="downloads_title">دانلودهای من</string>
+    <string name="downloads_empty_body">رسانه‌های ذخیره‌شده در این بخش نمایش داده می‌شوند. هنوز دانلودی وجود ندارد.</string>
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_theme_title">نمایش برنامه</string>
+    <string name="theme_system">سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="settings_language_title">زبان برنامه</string>
+    <string name="settings_language_body">InstDown از زبان دستگاه پیروی می‌کند. فارسی و انگلیسی پشتیبانی می‌شوند و برای زبان‌های دیگر، انگلیسی نمایش داده می‌شود.</string>
+    <string name="settings_version">InstDown · نسخهٔ ۰٫۱٫۰ · پیش‌نمایش رابط کاربری</string>
 </resources>
