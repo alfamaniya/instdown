@@ -35,7 +35,7 @@ android {
 }
 
 dependencies {
-    implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.core:core:1.20.0")
     implementation("androidx.activity:activity-compose:1.13.1")
 
     val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
