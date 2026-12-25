@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InstDown</string>
+    <string name="home_title">اینست‌دان</string>
+    <string name="home_message">زیرساخت اولیه برنامه آماده است.</string>
+    <string name="home_stage_label">مرحله پایه پروژه</string>
+</resources>
