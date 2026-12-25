@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace = "com.alfamaniya.instdown"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.alfamaniya.instdown"
