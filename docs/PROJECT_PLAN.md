@@ -57,7 +57,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | Area | Status |
 |---|---|
 | Android project skeleton and CI | Implemented; build verification pending |
-| Home / URL entry | Placeholder only |
+| Home / URL entry | Compose prototype implemented; download/link resolution not connected |
 | Android Sharesheet | Planned |
 | Link validation | Planned |
 | Media preview | Planned |
@@ -65,8 +65,8 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | Download queue and progress | Planned |
 | Local library | Planned |
 | Download history | Planned |
-| Settings and themes | Planned |
-| Persian and English localization | Initial resources/configuration implemented |
+| Settings and themes | Basic appearance controls implemented; persistence pending |
+| Persian and English localization | Initial UI strings and locale configuration implemented; device verification pending |
 | Instagram provider | Research required |
 
 ## Confirmed product decisions
@@ -77,8 +77,13 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 - Application ID and namespace: `com.alfamaniya.instdown`.
 - Initial minimum Android version: API 26; provisional and revisitable.
 
+## Current UI decisions
+- Navigation: three destinations — Home, Downloads, Settings — using a Material 3 bottom navigation bar.
+- Visual direction: clean Material 3 surfaces, purple accent, rounded cards, and system/light/dark appearance modes.
+- Home accepts a media URL and supports clipboard paste. Its action is a prototype notice until link resolution and downloading are implemented.
+- Downloads displays an honest empty state; no sample or fabricated download progress is shown.
+
 ## Open decisions
-- Navigation structure and visual design.
 - Pause/resume versus cancellation/retry behavior.
 - Permitted test media source for Stage 2.
 
