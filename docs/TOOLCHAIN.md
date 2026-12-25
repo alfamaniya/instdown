@@ -63,7 +63,7 @@ The workflow uses its monotonically increasing GitHub Actions run number as `ver
 
 ## Build locally
 
-Run `./gradlew clean assembleDebug` (Windows PowerShell: ` .\\gradlew.bat clean assembleDebug`).
+Run `./gradlew clean assembleDebug` (Windows PowerShell: `.\\gradlew.bat clean assembleDebug`).
 
 ## CI
 
