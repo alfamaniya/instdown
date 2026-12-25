@@ -38,13 +38,33 @@ All plugin and library versions are centralized in `gradle/libs.versions.toml`. 
 
 - Namespace: `com.alfamaniya.instdown`
 - Application ID: `com.alfamaniya.instdown`
+- Keep the application ID unchanged after publishing/installing signed builds. Android uses it to identify app updates.
 
-Minimum SDK 26 is an initial engineering choice, not a permanent product constraint.
+## Release signing and updates
+
+Release APKs are signed with one persistent InstDown keystore. Never commit the keystore, passwords, signing properties, or encoded keystore data to the repository.
+
+Create these **repository Actions secrets** at GitHub → repository **Settings → Secrets and variables → Actions**:
+
+| Secret name | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | Base64-encoded contents of the persistent `.jks` keystore |
+| `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+| `ANDROID_KEY_ALIAS` | Key alias inside the keystore |
+| `ANDROID_KEY_PASSWORD` | Password for that key |
+
+The same keystore and values must be retained securely for every future release. Losing or replacing the key prevents Android from accepting updates over an installation signed with the old key. Do not regenerate it for routine releases.
+
+The workflow restores the keystore into the temporary GitHub-hosted runner, signs the release APK, and removes it when the runner is discarded. The private keystore is not uploaded as an artifact.
+
+The workflow uses its monotonically increasing GitHub Actions run number as `versionCode`; `versionName` is generated as `0.1.<versionCode>`. Do not rename or replace the workflow if preserving this sequence is important.
+
+**Migration note:** the currently installed prototype was built as a Debug APK and is not signed with this persistent release key. The first release-signed APK may therefore require uninstalling that prototype once. After installing the first release-signed build, subsequent APKs signed with the same keystore can update it without uninstalling and should preserve app data.
 
 ## Build locally
 
-Run `./gradlew clean assembleDebug` (Windows PowerShell: `.\\gradlew.bat clean assembleDebug`). The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+Run `./gradlew clean assembleDebug` (Windows PowerShell: ` .\\gradlew.bat clean assembleDebug`).
 
 ## CI
 
-GitHub Actions is manual-only (`workflow_dispatch`) and builds from `main`. Run it from Actions → Android CI → Run workflow. The artifact name is `instdown-debug-apk`.
+GitHub Actions is manual-only (`workflow_dispatch`) and builds from `main`. Run it from Actions → Android CI → Run workflow. After the four signing secrets are configured, the workflow publishes one signed APK artifact named `InstDown`, containing `InstDown.apk`.
