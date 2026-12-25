@@ -56,7 +56,8 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 ## Initial feature inventory
 | Area | Status |
 |---|---|
-| Home / URL entry | Planned |
+| Android project skeleton and CI | Implemented; build verification pending |
+| Home / URL entry | Placeholder only |
 | Android Sharesheet | Planned |
 | Link validation | Planned |
 | Media preview | Planned |
@@ -65,7 +66,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | Local library | Planned |
 | Download history | Planned |
 | Settings and themes | Planned |
-| Persian and English localization | Decision confirmed; implementation pending |
+| Persian and English localization | Initial resources/configuration implemented |
 | Instagram provider | Research required |
 
 ## Confirmed product decisions
@@ -73,9 +74,10 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 - Default locale: follow the Android system language when it is Persian or English; otherwise use English as the fallback.
 - Layout direction: Persian is RTL; English is LTR.
 - No forced language switch on the device; an in-app language selector can be considered when settings are implemented.
+- Application ID and namespace: `com.alfamaniya.instdown`.
+- Initial minimum Android version: API 26; provisional and revisitable.
 
 ## Open decisions
-- Minimum Android version.
 - Navigation structure and visual design.
 - Pause/resume versus cancellation/retry behavior.
 - Permitted test media source for Stage 2.

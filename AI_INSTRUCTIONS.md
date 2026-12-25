@@ -22,7 +22,11 @@ InstDown is a standalone educational Android application. Do not mix its files, 
 - Use permitted test media for development of the generic download engine.
 
 ## Engineering direction
-Kotlin and Jetpack Compose. Keep UI, domain, data, networking, and provider integrations separated. Prefer small, testable changes and focused commits. Keep dependency and toolchain versions explicit and documented.
+- Kotlin and Jetpack Compose.
+- Keep UI, domain, data, networking, and provider integrations separated.
+- Prefer small, testable changes and focused commits.
+- Keep dependency and toolchain versions explicit in `docs/TOOLCHAIN.md`.
+- Build with `./gradlew assembleDebug` (Windows: `gradlew.bat assembleDebug`).
 
 ## Localization requirements
 - Persian and English are supported from the first UI implementation.

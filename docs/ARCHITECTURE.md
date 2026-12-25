@@ -3,6 +3,13 @@
 ## Direction
 Begin with a single Android application module and enforce modular boundaries through packages and interfaces. Split into Gradle modules only when justified; avoid premature complexity.
 
+## Current application structure
+- `MainActivity`: Android entry point.
+- `core/designsystem`: Compose theme and shared design primitives.
+- `feature/home`: initial home screen placeholder.
+- `res/values` and `res/values-fa`: English and Persian UI strings.
+- `res/xml/locales_config.xml`: declared per-app locales.
+
 ## Proposed logical package boundaries
 - core/common: result types, dispatchers, shared utilities.
 - core/designsystem: theme, typography, colors, reusable components.
