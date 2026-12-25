@@ -23,3 +23,11 @@ InstDown is a standalone educational Android application. Do not mix its files, 
 
 ## Engineering direction
 Kotlin and Jetpack Compose. Keep UI, domain, data, networking, and provider integrations separated. Prefer small, testable changes and focused commits. Keep dependency and toolchain versions explicit and documented.
+
+## Localization requirements
+- Persian and English are supported from the first UI implementation.
+- Follow the Android system language when it is Persian or English; use English as the fallback for other system languages.
+- Ensure Persian uses RTL and English uses LTR.
+- Put all visible UI text in localized Android resources; avoid hardcoded strings in Compose UI.
+- Verify both locales and mixed-direction content such as URLs.
+- Do not remove either language when adding or revising screens.
