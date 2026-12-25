@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     name: Build debug APK
     runs-on: ubuntu-latest
     steps:
