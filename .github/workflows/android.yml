@@ -13,23 +13,61 @@ permissions:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    name: Build debug APK
+    name: Build signed release APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Verify signing secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Required Actions secret is missing: $name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "Add the four signing secrets under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Restore release signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/instdown-release.jks"
+          test -s "$RUNNER_TEMP/instdown-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/instdown-release.jks" >> "$GITHUB_ENV"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Assemble debug APK
-        run: ./gradlew --no-daemon clean assembleDebug
-      - name: Upload debug APK
+
+      - name: Assemble signed release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon clean assembleRelease -PVERSION_CODE=${{ github.run_number }}
+
+      - name: Rename release APK
+        run: cp app/build/outputs/apk/release/app-release.apk InstDown.apk
+
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: instdown-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: InstDown
+          path: InstDown.apk
           if-no-files-found: error
