@@ -6,6 +6,9 @@ InstDown is a standalone educational Android project for learning modern Android
 ## Scope
 - Kotlin Android application with Jetpack Compose.
 - Modular UI, domain logic, data, networking, and provider integrations.
+- Persian and English UI localization from the first implementation.
+- Respect the device's supported system language by default; use English as fallback for other languages.
+- Correct RTL layout for Persian and LTR layout for English.
 - Accept media URLs through paste and Android Sharesheet.
 - Validate URLs and resolve media through provider adapters.
 - Transfer permitted media directly from the Android device to the source.
@@ -48,7 +51,7 @@ Acceptance: library survives app restarts.
 Define provider contracts and capabilities. Evaluate public Instagram media access separately. Do not bypass authentication, private-content restrictions, DRM, or platform controls. Clearly report unsupported or restricted content.
 
 ### Stage 5 — Quality and polish
-Accessibility, localization readiness, performance, tests, privacy review, and known-limitations documentation.
+Accessibility, localization quality, performance, tests, privacy review, and known-limitations documentation.
 
 ## Initial feature inventory
 | Area | Status |
@@ -62,10 +65,16 @@ Accessibility, localization readiness, performance, tests, privacy review, and k
 | Local library | Planned |
 | Download history | Planned |
 | Settings and themes | Planned |
+| Persian and English localization | Decision confirmed; implementation pending |
 | Instagram provider | Research required |
 
+## Confirmed product decisions
+- UI languages: Persian and English from the beginning.
+- Default locale: follow the Android system language when it is Persian or English; otherwise use English as the fallback.
+- Layout direction: Persian is RTL; English is LTR.
+- No forced language switch on the device; an in-app language selector can be considered when settings are implemented.
+
 ## Open decisions
-- App display language and localization strategy.
 - Minimum Android version.
 - Navigation structure and visual design.
 - Pause/resume versus cancellation/retry behavior.
