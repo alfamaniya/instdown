@@ -8,10 +8,13 @@ InstDown is a standalone educational Android application. Do not mix its files, 
 2. Inspect current main branch and existing files before making changes.
 3. The user prefers focused commits directly on main; do not create Pull Requests.
 4. Do not change approved UI layout, sizing, positions, or ordering without explicit approval.
-5. Keep features modular and update documentation when decisions change.
-6. Explain technical decisions in clear, beginner-friendly Persian when communicating with the user.
-7. Do not claim a build, test, installation, or runtime check passed unless it actually ran and passed.
-8. After each implementation stage, report changed files, commit, build/test result, and remaining limitations.
+5. Keep the application modular: give each feature and shared responsibility its own focused package/files; avoid oversized files and premature cross-feature coupling.
+6. Use the latest compatible stable versions of tools, plugins, libraries, and dependencies. Verify versions against official release information before adoption; do not use beta, RC, or alpha releases unless the user approves them.
+7. Choose clear, consistent, responsibility-based names for files, folders, classes, and resources.
+8. Update documentation when decisions or implementation status change.
+9. Explain technical decisions in clear, beginner-friendly Persian when communicating with the user.
+10. Do not claim a build, test, installation, or runtime check passed unless it actually ran and passed.
+11. After each implementation stage, report changed files, commit, build/test result, and remaining limitations.
 
 ## Product and privacy boundaries
 - All download processing is intended to happen on the Android device; do not add an InstDown-operated backend, proxy, or relay.
