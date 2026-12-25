@@ -1,0 +1,79 @@
+# InstDown — Project Plan
+
+## Purpose
+InstDown is a standalone educational Android project for learning modern Android development by building a media-downloader-style app. It is separate from GhestYar.
+
+## Scope
+- Kotlin Android application with Jetpack Compose.
+- Modular UI, domain logic, data, networking, and provider integrations.
+- Accept media URLs through paste and Android Sharesheet.
+- Validate URLs and resolve media through provider adapters.
+- Transfer permitted media directly from the Android device to the source.
+- Download progress, cancellation, retry, and error states.
+- Local media library, history, settings, themes, and accessibility.
+- Automated build and basic tests.
+
+## Explicit exclusions
+- No InstDown-operated backend, proxy, relay, or cloud download service.
+- No collection or storage of Instagram passwords, session cookies, or private credentials.
+- No bypassing private-account restrictions, authentication barriers, DRM, or other access controls.
+- Instagram support is not guaranteed; platform changes may break unsupported extraction methods.
+
+## Principles
+1. Local-first processing and download management.
+2. Privacy; no account or credential collection is required.
+3. Download only content the user is authorized to save.
+4. Keep features modular and testable.
+5. Document decisions for educational value.
+6. A feature is complete only after build and acceptance checks pass.
+
+## Stages
+### Stage 0 — Repository foundation
+Create project instructions, plan, architecture notes, Android skeleton, and CI. Record toolchain versions.
+Acceptance: clean checkout builds a debug APK locally and through GitHub Actions.
+
+### Stage 1 — UI prototype
+Home screen, URL input, paste action, loading/invalid/empty states, navigation shell, reusable components, and light/dark theme. Prototype controls must not imply that downloading already works.
+Acceptance: screens render and navigate without network access.
+
+### Stage 2 — Direct download engine
+Use a test endpoint or another source that explicitly permits downloading. Add progress, cancellation, retry, robust errors, and Android-supported storage. Select a suitable background execution strategy.
+Acceptance: test media downloads directly to the device with accurate progress and no app-operated server.
+
+### Stage 3 — Local library and history
+List downloaded files; preview/play, share, delete, and persist metadata. Handle missing files safely.
+Acceptance: library survives app restarts.
+
+### Stage 4 — Provider integrations
+Define provider contracts and capabilities. Evaluate public Instagram media access separately. Do not bypass authentication, private-content restrictions, DRM, or platform controls. Clearly report unsupported or restricted content.
+
+### Stage 5 — Quality and polish
+Accessibility, localization readiness, performance, tests, privacy review, and known-limitations documentation.
+
+## Initial feature inventory
+| Area | Status |
+|---|---|
+| Home / URL entry | Planned |
+| Android Sharesheet | Planned |
+| Link validation | Planned |
+| Media preview | Planned |
+| Direct download engine | Planned |
+| Download queue and progress | Planned |
+| Local library | Planned |
+| Download history | Planned |
+| Settings and themes | Planned |
+| Instagram provider | Research required |
+
+## Open decisions
+- App display language and localization strategy.
+- Minimum Android version.
+- Navigation structure and visual design.
+- Pause/resume versus cancellation/retry behavior.
+- Permitted test media source for Stage 2.
+
+## Change management
+- Default branch is main.
+- Do not create Pull Requests; make approved changes directly on main.
+- Inspect repository and branch head before writing.
+- Keep commits focused and descriptive; do not overwrite existing work without inspection.
+- Update this plan when decisions change.
