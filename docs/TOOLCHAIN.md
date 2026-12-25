@@ -1,27 +1,31 @@
 # InstDown — Build Toolchain
 
-Initial pinned toolchain. Versions are selected as a compatible set and should be upgraded together only after a verified build.
+Pinned toolchain. Keep versions explicit and upgrade the build toolchain as a coordinated change followed by a verified clean build.
 
 | Component | Version |
 |---|---:|
 | JDK | 17 |
 | Gradle Wrapper | 8.14.3 |
 | Android Gradle Plugin | 8.13.2 |
-| Kotlin | 2.5.0 |
+| Kotlin | 2.5.0 (stable) |
 | Compose Compiler Gradle plugin | 2.5.0 |
 | Android compile SDK | 36 |
 | Android target SDK | 36 |
 | Android minimum SDK | 26 (provisional) |
-| Compose BOM | 2025.05.00 |
-| AndroidX Core KTX | 1.16.0 |
-| AndroidX Activity Compose | 1.10.1 |
+| Compose BOM | 2026.12.00 (stable) |
+| Material 3 | BOM-managed (stable 1.5.0) |
+| AndroidX Core | 1.20.0 |
+| AndroidX Activity Compose | 1.13.1 |
+| Material Icons | BOM-managed |
 
 ## Compatibility
-Kotlin 2.5.0 requires Gradle 8.14 or newer and supports Android Gradle Plugin versions through 9.4.1. The selected Gradle 8.14.3 and Android Gradle Plugin 8.13.2 are within those supported ranges. The Compose Compiler Gradle plugin uses the same version as Kotlin.
+The Gradle wrapper, Android Gradle Plugin, Kotlin Gradle plugin, and Compose compiler plugin form a coordinated build toolchain. Do not upgrade one in isolation without checking the official compatibility matrix and running a clean build. Kotlin 2.5.0 is the selected stable release; newer beta versions are intentionally excluded.
+
+Compose libraries are managed through the stable Compose BOM so their versions remain aligned. Do not add independent Compose artifact versions unless a documented compatibility reason requires an override.
 
 ## Application identity
-- Namespace: `com.alfamaniya.instdown`
-- Application ID: `com.alfamaniya.instdown`
+- Namespace: com.alfamaniya.instdown
+- Application ID: com.alfamaniya.instdown
 
 Minimum SDK 26 is an initial engineering choice, not a permanent product constraint. Revisit it before relying on APIs that require a newer Android release.
 
@@ -38,7 +42,7 @@ On Windows PowerShell:
 .\gradlew.bat assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to app/build/outputs/apk/debug/app-debug.apk.
 
 ## CI
-GitHub Actions uses Temurin JDK 17 and the checked-in Gradle Wrapper. Every push to `main` builds the debug APK and publishes it as the `instdown-debug-apk` workflow artifact.
+GitHub Actions is manual-only (workflow_dispatch) and builds from main. Run it from Actions → Android CI → Run workflow. The artifact name is instdown-debug-apk.
