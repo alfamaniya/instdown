@@ -75,7 +75,11 @@ fun DownloadsScreen(
             )
             Spacer(Modifier.size(12.dp))
             if (status == "downloading") {
-                LinearProgressIndicator(progress = { (progress?.percent ?: 0) / 100f }, modifier = Modifier.fillMaxWidth())
+                if (progress?.percent == null) {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                } else {
+                    LinearProgressIndicator(progress = { progress.percent / 100f }, modifier = Modifier.fillMaxWidth())
+                }
                 Spacer(Modifier.size(8.dp))
                 Text(
                     progress?.let { value ->
