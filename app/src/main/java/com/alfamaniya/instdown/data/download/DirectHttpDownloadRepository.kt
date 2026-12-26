@@ -87,6 +87,17 @@ class DirectHttpDownloadRepository(
                     throw DownloadError.HttpStatus(status)
                 }
 
+                val responseType = connection.contentType?.substringBefore(';')?.trim()?.lowercase()
+                val extensionType = android.webkit.MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(uri.path.substringAfterLast('.', "").lowercase())
+                val effectiveType = responseType?.takeIf { it.contains("/") && it != "application/octet-stream" }
+                    ?: extensionType
+                if (effectiveType == null ||
+                    !(effectiveType.startsWith("video/") || effectiveType.startsWith("image/") || effectiveType.startsWith("audio/"))
+                ) {
+                    throw DownloadError.UnsupportedContent(responseType)
+                }
+
                 val totalBytes = connection.contentLengthLong.takeIf { it >= 0L }
                 if (totalBytes != null && totalBytes > request.maxBytes) {
                     throw DownloadError.FileTooLarge()
@@ -123,7 +134,8 @@ class DirectHttpDownloadRepository(
             } catch (error: DownloadError) {
                 temporaryFile.delete()
                 if (error is DownloadError.Cancelled || error is DownloadError.FileTooLarge ||
-                    error is DownloadError.Storage || error is DownloadError.HttpStatus
+                    error is DownloadError.Storage || error is DownloadError.HttpStatus ||
+                    error is DownloadError.UnsupportedContent
                 ) {
                     postFailure(listener, error)
                     return
