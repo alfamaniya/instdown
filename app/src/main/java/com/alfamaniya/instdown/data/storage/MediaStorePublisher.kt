@@ -79,8 +79,8 @@ class MediaStorePublisher(context: Context) {
         try {
             copyInto(source, destination)
             source.delete()
-            val folderName = queryDisplayName(parentUri) ?: "Selected folder"
-            return PublishedMedia(destination, mimeType, source.name, folderName)
+            val folderPath = parentId.substringAfter(':').ifBlank { parentId }
+            return PublishedMedia(destination, mimeType, source.name, folderPath)
         } catch (error: Exception) {
             runCatching { DocumentsContract.deleteDocument(resolver, destination) }
             throw error
