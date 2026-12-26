@@ -2,7 +2,7 @@
 
 ## Current implementation slice
 
-The first engine foundation is deliberately independent of the approved Compose screens:
+The first direct-download implementation is split between a domain contract, an Android networking repository, and the approved Compose screens:
 
 - `DownloadRequest` validates the configured size and retry limits.
 - `DownloadRepository` and its callback contract keep the domain independent of Android networking.
@@ -20,7 +20,7 @@ Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media
 
 - The direct HTTPS repository is connected to the Home link field and Downloads screen. The Home action starts a direct-file transfer; the Downloads screen shows progress, supports cancellation, and offers retry after a failed transfer. Completed files remain in app-private storage.
 - Pause/resume, persistent queue state, notifications, and downloads that survive process death are not implemented.
-- A user-facing retry action and persisted history belong to the next integration slice.
+- The current screen exposes one active/recent transfer only; a durable download queue and persistent history are future work.
 - Automated repository tests and device acceptance tests are still required.
 - The app-private destination is intentionally not yet exposed through MediaStore or the system share sheet.
 
