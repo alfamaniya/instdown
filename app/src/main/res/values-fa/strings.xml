@@ -8,8 +8,8 @@
     <string name="home_hero_body">پیوند یک رسانهٔ عمومی را وارد کن و محتوایی را که اجازهٔ ذخیره‌اش را داری، در دسترس نگه دار.</string>
     <string name="link_placeholder">پیوند رسانه را اینجا وارد کن</string>
     <string name="action_paste">چسباندن</string>
-    <string name="action_check_link">بررسی پیوند</string>
-    <string name="link_card_helper">پیوندها روی دستگاه خودت بررسی می‌شوند؛ نیازی به رمز حساب کاربری نیست.</string>
+    <string name="action_check_link">دانلود فایل مستقیم</string>
+    <string name="link_card_helper">در این مرحله فقط پیوند مستقیم فایل رسانه‌ای HTTPS پذیرفته می‌شود؛ نیازی به رمز حساب کاربری نیست.</string>
     <string name="home_permission_note">فقط محتوایی را ذخیره کن که مالک آن هستی یا اجازهٔ دانلودش را داری. محتوای خصوصی و محدودیت‌های دسترسی هرگز دور زده نمی‌شوند.</string>
     <string name="home_how_title">روشی ساده برای ذخیره</string>
     <string name="home_how_subtitle">سه مرحلهٔ روشن، با توجه به حریم خصوصی تو.</string>
