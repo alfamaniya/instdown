@@ -14,7 +14,7 @@ InstDown is a standalone educational Android project for learning modern Android
 - Transfer permitted media directly from the Android device to the source.
 - Download progress, cancellation, retry, and error states.
 - Publish completed media to Android shared storage using MediaStore, with an in-app open action.
-- Local media library, history, settings, themes, and accessibility.
+- Persistent downloaded-media history with thumbnails, settings for choosing/resetting the download folder, themes, and accessibility.
 - Automated build and basic tests.
 
 ## Explicit exclusions
@@ -67,7 +67,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | MediaStore publishing to shared media folders and open action | Implemented in code; build and device acceptance pending |
 | Local library | Planned |
 | Download history | Planned |
-| Settings and themes | Basic appearance controls implemented; persistence pending |
+| Settings and themes | Appearance controls and persistent download-folder selection implemented in code; build/device verification pending |
 | Persian and English localization | Initial UI strings and locale configuration implemented; device verification pending |
 | Instagram provider | Research required |
 
@@ -83,7 +83,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 - Navigation: three destinations — Home, Downloads, Settings — using a Material 3 bottom navigation bar.
 - Visual direction: clean Material 3 surfaces, purple accent, rounded cards, and system/light/dark appearance modes.
 - Home accepts a direct HTTPS media-file URL and supports clipboard paste. The current action starts a direct file transfer; Instagram post/share URL resolution is a separate future provider integration.
-- Downloads displays an honest empty state before the first transfer, then shows the active transfer state and the most recent result. Persistent history and a browsable media library remain planned.
+- Downloads displays an honest empty state before the first transfer, then shows transfer status and a persistent list of successfully saved files with thumbnails. Full library management (delete/share/filter) remains planned.
 
 ## Open decisions
 - Pause/resume versus cancellation/retry behavior.
