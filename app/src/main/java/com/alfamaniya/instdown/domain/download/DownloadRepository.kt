@@ -25,6 +25,7 @@ sealed class DownloadError(message: String, cause: Throwable? = null) :
     class HttpStatus(val statusCode: Int) :
         DownloadError("The server returned HTTP $statusCode.")
     class FileTooLarge : DownloadError("The file exceeds the configured size limit.")
+    class UnsupportedContent(val contentType: String?) : DownloadError("The link did not return a supported media file. Instagram post links are not supported by the current direct-download engine.")
     class Storage : DownloadError("The file could not be saved on this device.")
     class Network(cause: Throwable) :
         DownloadError("The download could not be completed.", cause)
