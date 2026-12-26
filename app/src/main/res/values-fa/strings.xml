@@ -41,6 +41,13 @@
     <string name="download_saved_public">فایل در فضای عمومی دستگاه ذخیره شد و در گالری یا فایل‌منیجر در دسترس است.</string>
     <string name="download_saved_private_fallback">ذخیره در فضای عمومی انجام نشد؛ فایل در فضای خصوصی InstDown باقی مانده است.</string>
     <string name="action_open_file">باز کردن فایل</string>
+    <string name="settings_download_location_title">محل ذخیرهٔ دانلودها</string>
+    <string name="settings_change_download_location">انتخاب پوشه</string>
+    <string name="settings_default_download_location">بازگشت به محل پیش‌فرض</string>
+    <string name="settings_default_download_location_value">پیش‌فرض: ویدیوها در Movies/InstDown، تصاویر در Pictures/InstDown و صداها در Music/InstDown ذخیره می‌شوند.</string>
+    <string name="download_status_invalid_content">این پیوند فایل رسانه‌ای برنگرداند. لینک پست اینستاگرام هنوز پشتیبانی نمی‌شود؛ از لینک مستقیم فایل رسانه‌ای عمومی استفاده کن.</string>
+    <string name="downloads_history_title">فایل‌های دانلودشده</string>
+    <string name="downloads_location_label">محل ذخیره: %1$s</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_subtitle">InstDown را مطابق سلیقه‌ات تنظیم کن.</string>
     <string name="settings_theme_title">نمایش برنامه</string>
