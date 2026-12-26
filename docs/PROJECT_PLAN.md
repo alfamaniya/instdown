@@ -13,6 +13,7 @@ InstDown is a standalone educational Android project for learning modern Android
 - Validate URLs and resolve media through provider adapters.
 - Transfer permitted media directly from the Android device to the source.
 - Download progress, cancellation, retry, and error states.
+- Publish completed media to Android shared storage using MediaStore, with an in-app open action.
 - Local media library, history, settings, themes, and accessibility.
 - Automated build and basic tests.
 
