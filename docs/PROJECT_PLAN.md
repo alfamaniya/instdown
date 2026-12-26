@@ -57,12 +57,12 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | Area | Status |
 |---|---|
 | Android project skeleton and CI | Implemented; build verification pending |
-| Home / URL entry | Compose prototype implemented; download/link resolution not connected |
+| Home / URL entry | Connected to direct HTTPS file transfer; provider URL resolution remains planned |
 | Android Sharesheet | Planned |
 | Link validation | Planned |
 | Media preview | Planned |
-| Direct download engine | First repository slice implemented; UI integration and device acceptance pending |
-| Download queue and progress | Planned |
+| Direct download engine | Connected to Home and Downloads; build and device acceptance pending |
+| Single active download with progress, cancellation, and retry UI | Implemented; device acceptance pending |
 | Local library | Planned |
 | Download history | Planned |
 | Settings and themes | Basic appearance controls implemented; persistence pending |
@@ -80,8 +80,8 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 ## Current UI decisions
 - Navigation: three destinations — Home, Downloads, Settings — using a Material 3 bottom navigation bar.
 - Visual direction: clean Material 3 surfaces, purple accent, rounded cards, and system/light/dark appearance modes.
-- Home accepts a media URL and supports clipboard paste. Its action is a prototype notice until link resolution and downloading are implemented.
-- Downloads displays an honest empty state; no sample or fabricated download progress is shown.
+- Home accepts a direct HTTPS media-file URL and supports clipboard paste. The current action starts a direct file transfer; Instagram post/share URL resolution is a separate future provider integration.
+- Downloads displays an honest empty state before the first transfer, then shows the active transfer state and the most recent result. Persistent history and a browsable media library remain planned.
 
 ## Open decisions
 - Pause/resume versus cancellation/retry behavior.
