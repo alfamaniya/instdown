@@ -21,6 +21,14 @@ data class PublishedMedia(
 class MediaStorePublisher(context: Context) {
     private val resolver = context.applicationContext.contentResolver
 
+    fun migrateExistingDownloads(directory: File) {
+        directory.listFiles()
+            ?.filter { it.isFile && it.length() > 0L && !it.name.startsWith(".") }
+            ?.forEach { file ->
+                runCatching { publish(file, null) }
+            }
+    }
+
     fun publish(source: File, responseMimeType: String?): PublishedMedia {
         check(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             "Public media publishing requires Android 10 or newer."
