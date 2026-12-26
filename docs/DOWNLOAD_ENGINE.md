@@ -6,7 +6,10 @@ The first direct-download implementation is split between a domain contract, an 
 
 - `DownloadRequest` validates the configured size and retry limits.
 - `DownloadRepository` and its callback contract keep the domain independent of Android networking.
-- `DirectHttpDownloadRepository` transfers HTTPS response bytes directly from the source to app-private storage on the device.
+- `DirectHttpDownloadRepository` transfers HTTPS response bytes directly from the source to temporary app-private storage on the device.
+- After a transfer completes, `MediaStorePublisher` copies the completed file into Android shared storage on a background executor. Videos are published under `Movies/InstDown`, images under `Pictures/InstDown`, audio under `Music/InstDown`, and other file types under `Download/InstDown`.
+- Android MediaStore is used on Android 10 (API 29) and newer, without broad storage permissions. On Android 8/9 (API 26–28), publishing to shared storage is not yet supported and the completed file remains in app-private storage.
+- The Downloads screen reports whether publishing succeeded and offers an Open file action using a temporary read grant to a compatible app.
 - Progress callbacks are delivered on the Android main thread.
 - A returned handle supports cancellation; partial files are removed.
 - The repository follows HTTP redirects, applies connection/read timeouts, limits file size, sanitizes file names, avoids overwriting existing files, and retries transient connection/server failures up to the requested attempt count.
