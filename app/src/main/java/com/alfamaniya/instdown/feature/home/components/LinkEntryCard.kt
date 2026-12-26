@@ -31,34 +31,22 @@ import androidx.compose.ui.unit.dp
 import com.alfamaniya.instdown.R
 
 @Composable
-fun LinkEntryCard(onContinue: () -> Unit) {
+fun LinkEntryCard(onDownload: (String) -> Unit) {
     var link by remember { mutableStateOf("") }
     val clipboard = LocalClipboardManager.current
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(15.dp)
-        ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 Icon(Icons.Filled.Link, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text(
-                    stringResource(R.string.link_card_eyebrow),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                Text(stringResource(R.string.link_card_eyebrow), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
             Text(stringResource(R.string.home_hero_title), style = MaterialTheme.typography.headlineSmall)
-            Text(
-                stringResource(R.string.home_hero_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Text(stringResource(R.string.home_hero_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(
                 value = link,
                 onValueChange = { link = it },
@@ -76,18 +64,14 @@ fun LinkEntryCard(onContinue: () -> Unit) {
                 shape = RoundedCornerShape(17.dp)
             )
             Button(
-                onClick = onContinue,
+                onClick = { onDownload(link.trim()) },
                 enabled = link.isNotBlank(),
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(17.dp)
             ) {
                 Text(stringResource(R.string.action_check_link), modifier = Modifier.padding(vertical = 5.dp))
             }
-            Text(
-                stringResource(R.string.link_card_helper),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Text(stringResource(R.string.link_card_helper), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
