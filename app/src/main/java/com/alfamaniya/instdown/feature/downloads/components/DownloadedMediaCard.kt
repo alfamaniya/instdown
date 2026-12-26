@@ -9,6 +9,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -27,7 +29,6 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.maxLines
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alfamaniya.instdown.R
@@ -57,7 +58,7 @@ fun DownloadedMediaCard(item: DownloadedMediaItem, onClick: () -> Unit) {
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Row(
-            modifier = Modifier.size(width = 300.dp, height = 92.dp),
+            modifier = Modifier.fillMaxWidth().height(92.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -77,7 +78,7 @@ fun DownloadedMediaCard(item: DownloadedMediaItem, onClick: () -> Unit) {
                             else -> Icons.Filled.InsertDriveFile
                         },
                         contentDescription = null,
-                        modifier = Modifier.size(36.dp).then(Modifier),
+                        modifier = Modifier.size(36.dp),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
