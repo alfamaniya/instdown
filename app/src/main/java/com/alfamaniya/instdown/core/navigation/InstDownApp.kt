@@ -4,6 +4,9 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
@@ -11,11 +14,14 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import com.alfamaniya.instdown.R
 import com.alfamaniya.instdown.core.designsystem.AppThemeMode
 import com.alfamaniya.instdown.core.designsystem.InstDownTheme
 import com.alfamaniya.instdown.core.navigation.components.InstDownBottomBar
 import com.alfamaniya.instdown.data.download.DirectHttpDownloadRepository
+import com.alfamaniya.instdown.data.storage.DownloadHistoryStore
+import com.alfamaniya.instdown.data.storage.DownloadedMediaItem
 import com.alfamaniya.instdown.data.storage.MediaStorePublisher
 import com.alfamaniya.instdown.domain.download.DownloadError
 import com.alfamaniya.instdown.domain.download.DownloadProgress
@@ -36,10 +42,39 @@ fun InstDownApp() {
     var themeName by rememberSaveable { mutableStateOf(AppThemeMode.SYSTEM.name) }
     val theme = AppThemeMode.valueOf(themeName)
     val context = LocalContext.current
+    val preferences = remember(context) { context.getSharedPreferences("download_settings", 0) }
     val downloadRepository = remember(context) { DirectHttpDownloadRepository(context) }
     val mediaStorePublisher = remember(context) { MediaStorePublisher(context) }
+    val historyStore = remember(context) { DownloadHistoryStore(context) }
     val storageExecutor = remember { Executors.newSingleThreadExecutor() }
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
+
+    var selectedFolderUri by remember {
+        mutableStateOf(preferences.getString(KEY_DOWNLOAD_FOLDER, null)?.let(Uri::parse))
+    }
+    var downloadHistory by remember { mutableStateOf(historyStore.load()) }
+    val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+            }
+            selectedFolderUri = uri
+            preferences.edit().putString(KEY_DOWNLOAD_FOLDER, uri.toString()).apply()
+        }
+    }
+
+    val defaultLocation = stringResource(R.string.settings_default_download_location_value)
+    val selectedLocationLabel = remember(selectedFolderUri, defaultLocation) {
+        selectedFolderUri?.let { uri ->
+            runCatching {
+                val documentId = DocumentsContract.getTreeDocumentId(uri)
+                "Selected folder: ${documentId.substringAfter(':').ifBlank { documentId }}"
+            }.getOrDefault("Selected folder")
+        } ?: defaultLocation
+    }
 
     var downloadUrl by remember { mutableStateOf("") }
     var downloadStatus by remember { mutableStateOf("idle") }
@@ -53,6 +88,16 @@ fun InstDownApp() {
     LaunchedEffect(mediaStorePublisher) {
         storageExecutor.execute {
             mediaStorePublisher.migrateExistingDownloads(File(context.filesDir, "downloads"))
+        }
+    }
+
+    fun openMedia(uri: Uri, mimeType: String) {
+        val viewIntent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(uri, mimeType)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        runCatching {
+            context.startActivity(Intent.createChooser(viewIntent, context.getString(R.string.action_open_file)))
         }
     }
 
@@ -78,16 +123,29 @@ fun InstDownApp() {
                     downloadStatus = "saving"
                     storageExecutor.execute {
                         try {
-                            val published = mediaStorePublisher.publish(file, contentType)
+                            val published = mediaStorePublisher.publish(file, contentType, selectedFolderUri)
+                            historyStore.add(
+                                DownloadedMediaItem(
+                                    uri = published.uri,
+                                    displayName = published.displayName,
+                                    mimeType = published.mimeType,
+                                    locationLabel = published.locationLabel
+                                )
+                            )
                             mainHandler.post {
                                 publicMediaUri = published.uri
                                 publicMediaMimeType = published.mimeType
+                                downloadHistory = historyStore.load()
                                 downloadStatus = "complete"
                             }
-                        } catch (_: Exception) {
+                        } catch (error: Exception) {
                             mainHandler.post {
-                                // Keep the completed file in private storage if publishing fails.
-                                downloadStatus = "complete_private"
+                                downloadError = if (error.message?.contains("not a supported media file") == true) {
+                                    DownloadError.UnsupportedContent(contentType)
+                                } else {
+                                    DownloadError.Storage()
+                                }
+                                downloadStatus = "failed"
                             }
                         }
                     }
@@ -95,22 +153,13 @@ fun InstDownApp() {
 
                 override fun onFailure(error: DownloadError) {
                     downloadError = error
-                    downloadStatus = if (error is DownloadError.Cancelled) "cancelled" else "failed"
+                    downloadStatus = if (error is DownloadError.Cancelled) "cancelled"
+                    else if (error is DownloadError.UnsupportedContent) "unsupported" else "failed"
                     downloadHandle = null
                 }
             }
         )
         destination = AppDestination.DOWNLOADS.name
-    }
-
-    fun openDownloadedMedia() {
-        val uri = publicMediaUri ?: return
-        val mimeType = publicMediaMimeType ?: "*/*"
-        val viewIntent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, mimeType)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(viewIntent, context.getString(R.string.action_open_file)))
     }
 
     InstDownTheme(theme, isSystemInDarkTheme()) {
@@ -126,12 +175,38 @@ fun InstDownApp() {
                     progress = downloadProgress,
                     file = downloadedFile,
                     errorMessage = downloadError?.message,
+                    history = downloadHistory,
                     onCancel = { downloadHandle?.cancel() },
                     onRetry = { startDownload(downloadUrl) },
-                    onOpen = ::openDownloadedMedia
+                    onOpenLatest = {
+                        val uri = publicMediaUri
+                        val mime = publicMediaMimeType
+                        if (uri != null && mime != null) openMedia(uri, mime)
+                    },
+                    onOpenMedia = { openMedia(it.uri, it.mimeType) }
                 )
-                AppDestination.SETTINGS -> SettingsScreen(padding, theme) { themeName = it.name }
+                AppDestination.SETTINGS -> SettingsScreen(
+                    contentPadding = padding,
+                    selectedTheme = theme,
+                    onThemeSelected = { themeName = it.name },
+                    downloadLocation = selectedLocationLabel,
+                    onChooseDownloadFolder = { folderPicker.launch(selectedFolderUri) },
+                    onResetDownloadFolder = {
+                        selectedFolderUri?.let { uri ->
+                            runCatching {
+                                context.contentResolver.releasePersistableUriPermission(
+                                    uri,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                                )
+                            }
+                        }
+                        selectedFolderUri = null
+                        preferences.edit().remove(KEY_DOWNLOAD_FOLDER).apply()
+                    }
+                )
             }
         }
     }
 }
+
+private const val KEY_DOWNLOAD_FOLDER = "download_folder_uri"
