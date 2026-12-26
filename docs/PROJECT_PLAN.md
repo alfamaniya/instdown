@@ -61,7 +61,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | Android Sharesheet | Planned |
 | Link validation | Planned |
 | Media preview | Planned |
-| Direct download engine | Planned |
+| Direct download engine | First repository slice implemented; UI integration and device acceptance pending |
 | Download queue and progress | Planned |
 | Local library | Planned |
 | Download history | Planned |
