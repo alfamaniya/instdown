@@ -85,7 +85,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 
 ## Open decisions
 - Pause/resume versus cancellation/retry behavior.
-- Permitted test media source for Stage 2.
+
 
 ## Change management
 - Default branch is main.

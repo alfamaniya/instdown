@@ -14,7 +14,7 @@ The first engine foundation is deliberately independent of the approved Compose 
 
 ## Permitted test media
 
-Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media for manual end-to-end verification. Obtain the file from the official Blender project page and retain the attribution/license information supplied there. Do not use private Instagram media or content protected by access controls as test input.
+Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media for manual end-to-end verification. Download it from the [official project download page](https://peach.blender.org/download/) and review the [project's license and attribution details](https://peach.blender.org/about/) before use. The film is distributed under CC BY 3.0; retain the required credit and license link. Do not use private Instagram media or content protected by access controls as test input.
 
 ## Not complete yet
 
