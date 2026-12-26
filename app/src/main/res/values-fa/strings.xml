@@ -29,6 +29,14 @@
     <string name="downloads_title">دانلودهای من</string>
     <string name="downloads_empty_body">رسانه‌های ذخیره‌شده در این بخش نمایش داده می‌شوند. هنوز دانلودی وجود ندارد.</string>
     <string name="downloads_empty_badge">کتابخانه آماده است</string>
+    <string name="download_status_running">در حال دانلود…</string>
+    <string name="download_status_complete">دانلود با موفقیت انجام شد</string>
+    <string name="download_status_cancelled">دانلود لغو شد</string>
+    <string name="download_status_failed">دانلود ناموفق بود</string>
+    <string name="download_status_preparing">آماده‌سازی دانلود…</string>
+    <string name="action_cancel_download">لغو دانلود</string>
+    <string name="action_retry_download">تلاش دوباره</string>
+    <string name="download_saved_private">فایل در فضای خصوصی برنامه روی دستگاه ذخیره شد.</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_subtitle">InstDown را مطابق سلیقه‌ات تنظیم کن.</string>
     <string name="settings_theme_title">نمایش برنامه</string>
