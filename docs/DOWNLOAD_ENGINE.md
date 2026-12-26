@@ -18,7 +18,7 @@ Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media
 
 ## Not complete yet
 
-- The current repository API is not yet connected to the Home or Downloads UI.
+- The direct HTTPS repository is connected to the Home link field and Downloads screen. The Home action starts a direct-file transfer; the Downloads screen shows progress, supports cancellation, and offers retry after a failed transfer. Completed files remain in app-private storage.
 - Pause/resume, persistent queue state, notifications, and downloads that survive process death are not implemented.
 - A user-facing retry action and persisted history belong to the next integration slice.
 - Automated repository tests and device acceptance tests are still required.
@@ -26,8 +26,8 @@ Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media
 
 ## Manual acceptance checklist
 
-1. Start with a permitted HTTPS test file and confirm bytes are saved locally.
-2. Confirm progress increases and reaches completion.
+1. Paste a permitted direct HTTPS media-file URL into Home and start the download. (An Instagram post/share URL is not a direct file URL and is not supported by this slice.)
+2. Confirm bytes are saved locally and progress is displayed.
 3. Cancel a larger transfer and confirm the partial file is removed.
 4. Repeat a filename and confirm the existing file is not overwritten.
 5. Test an invalid URL, HTTP error, oversized response, and a temporarily unavailable connection.
