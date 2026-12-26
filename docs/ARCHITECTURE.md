@@ -79,3 +79,8 @@ Provider resolution and binary transfer are separate responsibilities. A provide
 
 ## Reliability and privacy
 Validate URLs and prefer HTTPS. Apply timeouts and file-size limits. Validate remote filenames and MIME types. Avoid logging signed media URLs or personal data. Handle expired URLs, HTTP errors, interrupted transfers, low storage, and permission denial. Never claim Instagram compatibility without a tested, currently permitted implementation.
+
+
+## Implemented direct-download boundary
+- domain/download: download request, progress value, repository contract, and typed download errors.
+- data/download: direct HTTP transfer implementation; stores completed files in app-private storage.

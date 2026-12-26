@@ -118,7 +118,7 @@ class DirectHttpDownloadRepository(
                 if (!temporaryFile.renameTo(finalFile)) {
                     throw DownloadError.Storage()
                 }
-                postSuccess(listener, finalFile, connection.contentType)
+                postSuccess(listener, finalFile, connection?.contentType)
                 return
             } catch (error: DownloadError) {
                 temporaryFile.delete()
