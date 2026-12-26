@@ -78,7 +78,8 @@ fun DownloadsScreen(
                 if (progress?.percent == null) {
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 } else {
-                    LinearProgressIndicator(progress = { progress.percent / 100f }, modifier = Modifier.fillMaxWidth())
+                    val percent = progress.percent ?: 0
+                    LinearProgressIndicator(progress = { percent / 100f }, modifier = Modifier.fillMaxWidth())
                 }
                 Spacer(Modifier.size(8.dp))
                 Text(
