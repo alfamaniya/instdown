@@ -25,7 +25,7 @@ Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media
 - Pause/resume, persistent queue state, notifications, and downloads that survive process death are not implemented.
 - The current screen exposes one active/recent transfer only; a durable download queue and persistent history are future work.
 - Automated repository tests and device acceptance tests are still required.
-- The app-private destination is intentionally not yet exposed through MediaStore or the system share sheet.
+- A persistent media library/history, system share action, and migration of downloads created by older app versions are not implemented yet. The current Downloads screen still represents only the latest transfer during the current app session.
 
 ## Manual acceptance checklist
 
