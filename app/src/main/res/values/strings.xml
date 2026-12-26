@@ -9,7 +9,7 @@
     <string name="link_placeholder">Paste a media URL here</string>
     <string name="action_paste">Paste</string>
     <string name="action_check_link">Download direct file</string>
-    <string name="link_card_helper">This stage accepts direct HTTPS media-file links. No account password is needed.</string>
+    <string name="link_card_helper">This stage accepts direct HTTPS media-file links only. Instagram post/Reel links are not supported yet.</string>
     <string name="home_permission_note">Only save content you own or have permission to download. Private content and access restrictions are never bypassed.</string>
     <string name="home_how_title">A simple way to save</string>
     <string name="home_how_subtitle">Three clear steps, with your privacy in mind.</string>
@@ -41,6 +41,7 @@
     <string name="download_saved_public">Saved to your shared media library on this device.</string>
     <string name="download_saved_private_fallback">Could not publish to shared storage. The file remains in InstDown private storage.</string>
     <string name="action_open_file">Open file</string>
+    <string name="settings_selected_folder_label">Selected folder: %1$s</string>
     <string name="settings_download_location_title">Download location</string>
     <string name="settings_change_download_location">Choose folder</string>
     <string name="settings_default_download_location">Use default location</string>
