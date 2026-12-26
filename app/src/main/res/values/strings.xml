@@ -37,6 +37,10 @@
     <string name="action_cancel_download">Cancel download</string>
     <string name="action_retry_download">Try again</string>
     <string name="download_saved_private">Saved in InstDown\'s private on-device storage.</string>
+    <string name="download_status_saving">Saving to your device…</string>
+    <string name="download_saved_public">Saved to your shared media library on this device.</string>
+    <string name="download_saved_private_fallback">Could not publish to shared storage. The file remains in InstDown private storage.</string>
+    <string name="action_open_file">Open file</string>
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Make InstDown feel right for you.</string>
     <string name="settings_theme_title">Appearance</string>
