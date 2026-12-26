@@ -29,6 +29,14 @@
     <string name="downloads_title">Your downloads</string>
     <string name="downloads_empty_body">Your saved media will appear here. There are no downloads yet.</string>
     <string name="downloads_empty_badge">Your library is ready</string>
+    <string name="download_status_running">Downloading…</string>
+    <string name="download_status_complete">Download complete</string>
+    <string name="download_status_cancelled">Download cancelled</string>
+    <string name="download_status_failed">Download failed</string>
+    <string name="download_status_preparing">Preparing download…</string>
+    <string name="action_cancel_download">Cancel download</string>
+    <string name="action_retry_download">Try again</string>
+    <string name="download_saved_private">Saved in InstDown's private on-device storage.</string>
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Make InstDown feel right for you.</string>
     <string name="settings_theme_title">Appearance</string>
