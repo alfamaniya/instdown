@@ -37,6 +37,10 @@
     <string name="action_cancel_download">لغو دانلود</string>
     <string name="action_retry_download">تلاش دوباره</string>
     <string name="download_saved_private">فایل در فضای خصوصی برنامه روی دستگاه ذخیره شد.</string>
+    <string name="download_status_saving">در حال ذخیره در حافظهٔ عمومی دستگاه…</string>
+    <string name="download_saved_public">فایل در فضای عمومی دستگاه ذخیره شد و در گالری یا فایل‌منیجر در دسترس است.</string>
+    <string name="download_saved_private_fallback">ذخیره در فضای عمومی انجام نشد؛ فایل در فضای خصوصی InstDown باقی مانده است.</string>
+    <string name="action_open_file">باز کردن فایل</string>
     <string name="settings_title">تنظیمات</string>
     <string name="settings_subtitle">InstDown را مطابق سلیقه‌ات تنظیم کن.</string>
     <string name="settings_theme_title">نمایش برنامه</string>
