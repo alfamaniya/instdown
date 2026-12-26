@@ -8,8 +8,8 @@
     <string name="home_hero_body">Paste a public media link and keep the content you are allowed to save close at hand.</string>
     <string name="link_placeholder">Paste a media URL here</string>
     <string name="action_paste">Paste</string>
-    <string name="action_check_link">Check link</string>
-    <string name="link_card_helper">Links are checked on your device. No account password is needed.</string>
+    <string name="action_check_link">Download direct file</string>
+    <string name="link_card_helper">This stage accepts direct HTTPS media-file links. No account password is needed.</string>
     <string name="home_permission_note">Only save content you own or have permission to download. Private content and access restrictions are never bypassed.</string>
     <string name="home_how_title">A simple way to save</string>
     <string name="home_how_subtitle">Three clear steps, with your privacy in mind.</string>
