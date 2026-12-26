@@ -13,7 +13,7 @@ The first direct-download implementation is split between a domain contract, an 
 - Progress callbacks are delivered on the Android main thread.
 - A returned handle supports cancellation; partial files are removed.
 - The repository follows HTTP redirects, applies connection/read timeouts, limits file size, sanitizes file names, avoids overwriting existing files, and retries transient connection/server failures up to the requested attempt count.
-- Files are saved under the app-private `files/downloads` directory. No broad storage permission is required for this first implementation.
+- Downloads are first staged under the app-private `files/downloads` directory, then published to the appropriate shared MediaStore collection. No broad storage permission is required on Android 10+.
 
 ## Permitted test media
 
@@ -21,11 +21,11 @@ Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media
 
 ## Not complete yet
 
-- The direct HTTPS repository is connected to the Home link field and Downloads screen. The Home action starts a direct-file transfer; the Downloads screen shows progress, supports cancellation, and offers retry after a failed transfer. Completed files remain in app-private storage.
+- The direct HTTPS repository is connected to the Home link field and Downloads screen. The Home action starts a direct-file transfer; the Downloads screen shows progress, supports cancellation, offers retry after a failed transfer, and opens successfully published media. If publishing fails, the completed file is retained in app-private storage.
 - Pause/resume, persistent queue state, notifications, and downloads that survive process death are not implemented.
 - The current screen exposes one active/recent transfer only; a durable download queue and persistent history are future work.
 - Automated repository tests and device acceptance tests are still required.
-- A persistent media library/history, system share action, and migration of downloads created by older app versions are not implemented yet. The current Downloads screen still represents only the latest transfer during the current app session.
+- A persistent media library/history and system share action are not implemented yet. On Android 10+, completed files left in the app-private downloads folder by an earlier app version are automatically migrated to shared storage on app launch. The current Downloads screen still represents only the latest transfer during the current app session.
 
 ## Manual acceptance checklist
 
