@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LightMode
@@ -20,6 +21,8 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +40,10 @@ import com.alfamaniya.instdown.core.designsystem.AppThemeMode
 fun SettingsScreen(
     contentPadding: PaddingValues,
     selectedTheme: AppThemeMode,
-    onThemeSelected: (AppThemeMode) -> Unit
+    onThemeSelected: (AppThemeMode) -> Unit,
+    downloadLocation: String,
+    onChooseDownloadFolder: () -> Unit,
+    onResetDownloadFolder: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxWidth().padding(contentPadding).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 22.dp),
@@ -97,6 +103,24 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+        }
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+        ) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                SettingSectionTitle(
+                    icon = { Icon(Icons.Filled.FolderOpen, contentDescription = null) },
+                    title = stringResource(R.string.settings_download_location_title)
+                )
+                Text(downloadLocation, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = onChooseDownloadFolder, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.settings_change_download_location))
+                }
+                OutlinedButton(onClick = onResetDownloadFolder, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.settings_default_download_location))
+                }
             }
         }
         Card(
