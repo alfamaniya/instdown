@@ -64,6 +64,7 @@ Accessibility, localization quality, performance, tests, privacy review, and kno
 | Media preview | Planned |
 | Direct download engine | Connected to Home and Downloads; build and device acceptance pending |
 | Single active download with progress, cancellation, and retry UI | Implemented; device acceptance pending |
+| MediaStore publishing to shared media folders and open action | Implemented in code; build and device acceptance pending |
 | Local library | Planned |
 | Download history | Planned |
 | Settings and themes | Basic appearance controls implemented; persistence pending |
