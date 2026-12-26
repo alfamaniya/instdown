@@ -50,6 +50,12 @@ fun InstDownApp() {
     var downloadError by remember { mutableStateOf<DownloadError?>(null) }
     var downloadHandle by remember { mutableStateOf<DownloadHandle?>(null) }
 
+    LaunchedEffect(mediaStorePublisher) {
+        storageExecutor.execute {
+            mediaStorePublisher.migrateExistingDownloads(File(context.filesDir, "downloads"))
+        }
+    }
+
     fun startDownload(url: String) {
         downloadHandle?.cancel()
         downloadUrl = url.trim()
