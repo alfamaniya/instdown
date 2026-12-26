@@ -25,30 +25,23 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Verify signing secrets
+      - name: Restore persistent release signing key
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SIGNING_PASSWORD: ${{ secrets.INSTDOWN_SIGNING_PASSWORD }}
         run: |
-          missing=0
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Required Actions secret is missing: $name"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            echo "Add the four signing secrets under Settings > Secrets and variables > Actions."
+          set -euo pipefail
+          if [ -z "$SIGNING_PASSWORD" ]; then
+            echo "::error::Required Actions secret is missing: INSTDOWN_SIGNING_PASSWORD"
             exit 1
           fi
-
-      - name: Restore release signing key
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/instdown-release.jks"
+          if [ ! -s .github/signing/instdown-release.jks.enc ]; then
+            echo "::error::Encrypted signing key not found. Run the Generate InstDown signing key workflow first."
+            exit 1
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+            -in .github/signing/instdown-release.jks.enc \
+            -out "$RUNNER_TEMP/instdown-release.jks" \
+            -pass env:SIGNING_PASSWORD
           test -s "$RUNNER_TEMP/instdown-release.jks"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/instdown-release.jks" >> "$GITHUB_ENV"
 
@@ -57,9 +50,9 @@ jobs:
 
       - name: Assemble signed release APK
         env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.INSTDOWN_SIGNING_PASSWORD }}
+          ANDROID_KEY_ALIAS: instdown-release
+          ANDROID_KEY_PASSWORD: ${{ secrets.INSTDOWN_SIGNING_PASSWORD }}
         run: ./gradlew --no-daemon clean assembleRelease -PVERSION_CODE=${{ github.run_number }}
 
       - name: Rename release APK
