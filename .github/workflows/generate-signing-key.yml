@@ -1,0 +1,66 @@
+name: Generate InstDown signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instdown-signing-key
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate setup
+        env:
+          SIGNING_PASSWORD: ${{ secrets.INSTDOWN_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SIGNING_PASSWORD" ]; then
+            echo "::error::Add the INSTDOWN_SIGNING_PASSWORD repository Actions secret first."
+            exit 1
+          fi
+          if [ -f .github/signing/instdown-release.jks.enc ]; then
+            echo "::error::A signing key already exists. Refusing to replace it."
+            exit 1
+          fi
+
+      - name: Generate and encrypt persistent keystore
+        env:
+          SIGNING_PASSWORD: ${{ secrets.INSTDOWN_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p .github/signing
+          key_path="$RUNNER_TEMP/instdown-release.jks"
+          keytool -genkeypair -noprompt \
+            -keystore "$key_path" \
+            -storetype JKS \
+            -storepass "$SIGNING_PASSWORD" \
+            -keypass "$SIGNING_PASSWORD" \
+            -alias instdown-release \
+            -keyalg RSA -keysize 4096 -validity 10000 \
+            -dname "CN=InstDown Release, OU=Android, O=Alfacode, C=US"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt \
+            -in "$key_path" \
+            -out .github/signing/instdown-release.jks.enc \
+            -pass env:SIGNING_PASSWORD
+          test -s .github/signing/instdown-release.jks.enc
+          rm -f "$key_path"
+
+      - name: Commit encrypted keystore
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/signing/instdown-release.jks.enc
+          git commit -m "chore(signing): add encrypted InstDown release keystore"
+          git push origin HEAD:main
