@@ -36,7 +36,8 @@ fun DownloadsScreen(
     file: File?,
     errorMessage: String?,
     onCancel: () -> Unit,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    onOpen: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(contentPadding).padding(horizontal = 28.dp),
@@ -67,7 +68,8 @@ fun DownloadsScreen(
             Text(
                 when (status) {
                     "downloading" -> stringResource(R.string.download_status_running)
-                    "complete" -> stringResource(R.string.download_status_complete)
+                    "saving" -> stringResource(R.string.download_status_saving)
+                    "complete", "complete_private" -> stringResource(R.string.download_status_complete)
                     "cancelled" -> stringResource(R.string.download_status_cancelled)
                     else -> stringResource(R.string.download_status_failed)
                 },
@@ -91,10 +93,25 @@ fun DownloadsScreen(
                 Spacer(Modifier.size(16.dp))
                 OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.action_cancel_download)) }
             }
-            if (status == "complete" && file != null) {
+            if (status == "saving") {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                Spacer(Modifier.size(10.dp))
+            }
+            if ((status == "complete" || status == "complete_private") && file != null) {
                 Text(file.name, style = MaterialTheme.typography.bodyLarge)
                 Spacer(Modifier.size(6.dp))
-                Text(stringResource(R.string.download_saved_private), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(
+                        if (status == "complete") R.string.download_saved_public
+                        else R.string.download_saved_private_fallback
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (status == "complete") {
+                    Spacer(Modifier.size(14.dp))
+                    OutlinedButton(onClick = onOpen) { Text(stringResource(R.string.action_open_file)) }
+                }
             }
             if (status == "failed" || status == "cancelled") {
                 errorMessage?.let {
