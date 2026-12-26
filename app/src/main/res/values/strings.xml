@@ -36,7 +36,7 @@
     <string name="download_status_preparing">Preparing download…</string>
     <string name="action_cancel_download">Cancel download</string>
     <string name="action_retry_download">Try again</string>
-    <string name="download_saved_private">Saved in InstDown&apos;s private on-device storage.</string>
+    <string name="download_saved_private">Saved in InstDown\'s private on-device storage.</string>
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Make InstDown feel right for you.</string>
     <string name="settings_theme_title">Appearance</string>
