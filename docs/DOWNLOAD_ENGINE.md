@@ -30,8 +30,10 @@ Use the Blender Foundation's openly downloadable **Big Buck Bunny** sample media
 ## Manual acceptance checklist
 
 1. Paste a permitted direct HTTPS media-file URL into Home and start the download. (An Instagram post/share URL is not a direct file URL and is not supported by this slice.)
-2. Confirm bytes are saved locally and progress is displayed.
-3. Cancel a larger transfer and confirm the partial file is removed.
-4. Repeat a filename and confirm the existing file is not overwritten.
-5. Test an invalid URL, HTTP error, oversized response, and a temporarily unavailable connection.
-6. Confirm no request is routed through an InstDown-operated server.
+2. Confirm bytes are downloaded locally and progress is displayed.
+3. On Android 10 or newer, confirm a video appears in `Movies/InstDown` in the file manager/gallery and can be opened from the Downloads screen. Confirm images/audio use their corresponding public media folders.
+4. Confirm a completed download is removed from temporary app-private storage only after MediaStore publishing succeeds; if publishing fails, the private copy is retained and the UI reports that fallback.
+5. Cancel a larger transfer and confirm the partial file is removed.
+6. Repeat a filename and confirm the existing private file is not overwritten.
+7. Test an invalid URL, HTTP error, oversized response, and a temporarily unavailable connection.
+8. Confirm no request is routed through an InstDown-operated server.
