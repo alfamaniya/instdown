@@ -50,7 +50,7 @@ fun InstDownApp() {
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
 
     var selectedFolderUri by remember {
-        mutableStateOf(preferences.getString(KEY_DOWNLOAD_FOLDER, null)?.let(Uri::parse))
+        mutableStateOf(preferences.getString(KEY_DOWNLOAD_FOLDER, null)?.let { Uri.parse(it) })
     }
     var downloadHistory by remember { mutableStateOf(historyStore.load()) }
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -67,13 +67,16 @@ fun InstDownApp() {
     }
 
     val defaultLocation = stringResource(R.string.settings_default_download_location_value)
-    val selectedLocationLabel = remember(selectedFolderUri, defaultLocation) {
-        selectedFolderUri?.let { uri ->
-            runCatching {
-                val documentId = DocumentsContract.getTreeDocumentId(uri)
-                "Selected folder: ${documentId.substringAfter(':').ifBlank { documentId }}"
-            }.getOrDefault("Selected folder")
-        } ?: defaultLocation
+    val selectedFolderPath = selectedFolderUri?.let { uri ->
+        runCatching {
+            val documentId = DocumentsContract.getTreeDocumentId(uri)
+            documentId.substringAfter(':').ifBlank { documentId }
+        }.getOrDefault("")
+    }
+    val selectedLocationLabel = if (selectedFolderPath.isNullOrBlank()) {
+        defaultLocation
+    } else {
+        stringResource(R.string.settings_selected_folder_label, selectedFolderPath)
     }
 
     var downloadUrl by remember { mutableStateOf("") }
