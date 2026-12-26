@@ -6,7 +6,7 @@ The first engine foundation is deliberately independent of the approved Compose 
 
 - `DownloadRequest` validates the configured size and retry limits.
 - `DownloadRepository` and its callback contract keep the domain independent of Android networking.
-- `DirectHttpDownloadRepository` transfers HTTP/HTTPS response bytes directly from the source to app-private storage on the device.
+- `DirectHttpDownloadRepository` transfers HTTPS response bytes directly from the source to app-private storage on the device.
 - Progress callbacks are delivered on the Android main thread.
 - A returned handle supports cancellation; partial files are removed.
 - The repository follows HTTP redirects, applies connection/read timeouts, limits file size, sanitizes file names, avoids overwriting existing files, and retries transient connection/server failures up to the requested attempt count.

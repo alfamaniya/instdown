@@ -43,7 +43,7 @@ class DirectHttpDownloadRepository(
     ) {
         val uri = try {
             URI(request.url.trim()).also {
-                require(it.scheme.equals("https", true) || it.scheme.equals("http", true))
+                require(it.scheme.equals("https", true))
                 require(!it.host.isNullOrBlank())
             }
         } catch (_: Exception) {

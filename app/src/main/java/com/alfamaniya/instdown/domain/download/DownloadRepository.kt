@@ -21,7 +21,7 @@ interface DownloadHandle {
 
 sealed class DownloadError(message: String, cause: Throwable? = null) :
     Exception(message, cause) {
-    class InvalidUrl : DownloadError("Only valid HTTP or HTTPS URLs are supported.")
+    class InvalidUrl : DownloadError("Only valid HTTPS URLs are supported.")
     class HttpStatus(val statusCode: Int) :
         DownloadError("The server returned HTTP $statusCode.")
     class FileTooLarge : DownloadError("The file exceeds the configured size limit.")
