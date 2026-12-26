@@ -9,7 +9,7 @@
     <string name="link_placeholder">پیوند رسانه را اینجا وارد کن</string>
     <string name="action_paste">چسباندن</string>
     <string name="action_check_link">دانلود فایل مستقیم</string>
-    <string name="link_card_helper">در این مرحله فقط پیوند مستقیم فایل رسانه‌ای HTTPS پذیرفته می‌شود؛ نیازی به رمز حساب کاربری نیست.</string>
+    <string name="link_card_helper">در این مرحله فقط لینک مستقیم فایل رسانه‌ای HTTPS پشتیبانی می‌شود؛ لینک پست و ریلز اینستاگرام هنوز پشتیبانی نمی‌شود.</string>
     <string name="home_permission_note">فقط محتوایی را ذخیره کن که مالک آن هستی یا اجازهٔ دانلودش را داری. محتوای خصوصی و محدودیت‌های دسترسی هرگز دور زده نمی‌شوند.</string>
     <string name="home_how_title">روشی ساده برای ذخیره</string>
     <string name="home_how_subtitle">سه مرحلهٔ روشن، با توجه به حریم خصوصی تو.</string>
@@ -41,6 +41,7 @@
     <string name="download_saved_public">فایل در فضای عمومی دستگاه ذخیره شد و در گالری یا فایل‌منیجر در دسترس است.</string>
     <string name="download_saved_private_fallback">ذخیره در فضای عمومی انجام نشد؛ فایل در فضای خصوصی InstDown باقی مانده است.</string>
     <string name="action_open_file">باز کردن فایل</string>
+    <string name="settings_selected_folder_label">پوشهٔ انتخاب‌شده: %1$s</string>
     <string name="settings_download_location_title">محل ذخیرهٔ دانلودها</string>
     <string name="settings_change_download_location">انتخاب پوشه</string>
     <string name="settings_default_download_location">بازگشت به محل پیش‌فرض</string>
